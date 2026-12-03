@@ -13,24 +13,20 @@ import {
 } from "@mui/material";
 import { navigationItems, secondaryItems } from "./NavigationItems";
 import { useLocation, useNavigate } from "react-router";
+import { isActive } from "./util";
 
 const SidebarDrawer = () => {
     const location = useLocation();
     const navigate = useNavigate();
 
-    const isActive = (path) => {
-        if (path == "/") {
-            return location.pathname === "/";
-        }
-        return location.pathname.startsWith(path);
-    };
+
 
     const handleChangePath = (path) => {
         navigate(path);
     };
 
     const handleLogout = () => {
-        console.log(logout);
+        console.log("logout");
     };
 
     return (
@@ -174,7 +170,7 @@ const SidebarDrawer = () => {
 
                 {/*secondary item*/}
                 {secondaryItems.map((item, index) => {
-                    const active = isActive(item.path);
+                    const active = isActive(item.path, location);
                     return (
                         <ListItem key={index}>
                             <Tooltip title={item.description} placement="right">

@@ -1,12 +1,14 @@
 import { Box, Toolbar } from "@mui/material";
 import { Outlet } from "react-router";
 import UserSidebar from "./UserSidebar";
+import Navbar from "./Navbar";
 
 const drawerWidth = "240px";
 const UserLayout = () => {
     return (
         <Box sx={{ display: "flex", minHeight: "100vh", bgColor: "white" }}>
             {/* app bar */}
+            <Navbar />
 
             {/* profile menu */}
 
