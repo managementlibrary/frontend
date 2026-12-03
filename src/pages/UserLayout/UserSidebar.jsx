@@ -1,7 +1,7 @@
 import { Box, Drawer } from "@mui/material";
 import SidebarDrawer from "./SidebarDrawer";
 
-const drawerWidth = "300px";
+const drawerWidth = "280px";
 const UserSidebar = () => {
     return (
         <Box
