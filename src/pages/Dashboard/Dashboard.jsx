@@ -3,6 +3,10 @@ import StatesCard from "./StatesCard";
 import { statesConfig } from "./StatesConfig";
 import { Box, LinearProgress, Tab, Tabs } from "@mui/material";
 import React from "react";
+import CurrentLoans from "./CurrentLoans";
+import Reservation from "./Reservation";
+import ReadingHistory from "./ReadingHistory";
+import Recommandation from "./Recommandation";
 
 const Dashboard = () => {
     const [activeTab, setActiveTab] = React.useState(0);
@@ -102,6 +106,19 @@ const Dashboard = () => {
                             <Tab label="Khuyến nghị" />
                         </Tabs>
                     </Box>
+
+                    {/* Current loans tab */}
+                    {activeTab === 0 && <CurrentLoans />}
+
+                    {/* Reservation tab */}
+                    {activeTab === 1 && <Reservation />}
+
+                    {/* Reading history tab */}
+                    {activeTab === 2 && <ReadingHistory />}
+
+                    {/* Recommendation tab */}
+                    {activeTab === 3 && <Recommandation />}
+
                 </div>
             </div>
         </div>
