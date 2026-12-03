@@ -1,4 +1,4 @@
-import { AutoAwesome, LibraryBooks } from "@mui/icons-material";
+import { AutoAwesome } from "@mui/icons-material";
 import StatesCard from "./StatesCard";
 import { statesConfig } from "./StatesConfig";
 import { Box, LinearProgress, Tab, Tabs } from "@mui/material";

@@ -10,6 +10,12 @@ function App() {
         {/* user router */}
         <Route element={<UserLayout />}>
           <Route path="/" element={<Dashboard />} />
+          <Route path="/tim-kiem-sach" element={<Dashboard />} />
+          <Route path="/lich-su-muon" element={<Dashboard />} />
+          <Route path="/dat-truoc" element={<Dashboard />} />
+          <Route path="/tien-phat" element={<Dashboard />} />
+          <Route path="/dang-ky" element={<Dashboard />} />
+          <Route path="/sach-yeu-thich" element={<Dashboard />} />
         </Route>
       </Routes>
     </>

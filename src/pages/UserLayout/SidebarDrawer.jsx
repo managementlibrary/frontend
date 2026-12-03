@@ -1,4 +1,4 @@
-import { Dashboard, MenuBook } from "@mui/icons-material";
+import { MenuBook } from "@mui/icons-material";
 import {
     alpha,
     Avatar,
@@ -10,17 +10,26 @@ import {
     Tooltip,
     Typography,
 } from "@mui/material";
+import { navigationItems } from "./NavigationItems";
+import { useLocation, useNavigate } from "react-router";
 
-const navigationItems = [
-    {
-        title: "Thống kê",
-        icon: <Dashboard />,
-        description: "Thống kê người dùng",
-    },
 
-];
 
 const SidebarDrawer = () => {
+    const location = useLocation()
+    const navigate = useNavigate();
+
+    const isActive = (path) => {
+        if (path == '/') {
+            return location.pathname === '/'
+        }
+        return location.pathname.startsWith(path)
+    }
+
+    const handleChangePath = (path) => {
+        navigate(path)
+    }
+
     return (
         <Box
             sx={{
@@ -99,11 +108,12 @@ const SidebarDrawer = () => {
             {/* Main navigation item */}
             <List>
                 {navigationItems.map((item, index) => {
-                    const active = true;
+                    const active = isActive(item.path);
                     return (
                         <ListItem key={index}>
                             <Tooltip title={item.description} placement="right">
                                 <ListItemButton
+                                    onClick={() => handleChangePath(item.path)}
                                     sx={{
                                         borderRadius: 2.5,
                                         py: 1.5,
