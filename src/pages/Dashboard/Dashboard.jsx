@@ -1,7 +1,14 @@
 import { LibraryBooks } from "@mui/icons-material";
 import StatesCard from "./StatesCard";
+import { statesConfig } from "./StatesConfig";
 
 const Dashboard = () => {
+    const stateData = statesConfig({
+        myLoans: [1, 2, 3],
+        reservations: [1, 2],
+        stats: { readingStreak: 5 },
+    });
+
     return (
         <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to bg-purple-500 py-8">
             <div className="max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -19,15 +26,15 @@ const Dashboard = () => {
                 {/* state card */}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                    {[1, 1, 1, 1].map((item, index) => (
+                    {stateData.map((item) => (
                         <StatesCard
-                            bgColor="bg-indigo-100"
-                            textColor={"text-indigo-600"}
-                            icon={<LibraryBooks className="w-6 h-6 text-indigo-600" />}
-                            value={"150+"}
-                            title={"Sách trong thư viện"}
-                            subtitle={"Số lượng sách hiện có trong thư viện"}
-                            key={index}
+                            bgColor={item.bgColor}
+                            textColor={item.textColor}
+                            icon={item.icon}
+                            value={item.value}
+                            title={item.title}
+                            subtitle={item.subtitle}
+                            key={item.id}
                         />
                     ))}
                 </div>
