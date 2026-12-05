@@ -1,5 +1,4 @@
 import {
-    Menu as MenuIcon,
     Dashboard as DashboardIcon,
     MenuBook as MenuBookIcon,
     EventNote as EvenNoteIcon,
@@ -7,10 +6,6 @@ import {
     Favorite as FavoriteIcon,
     Person as PersonIcon,
     Settings as SettingsIcon,
-    Logout as LogoutIcon,
-    Notifications as NotificationsIcon,
-    Search as SearchIcon,
-    ChevronLeft as ChevronLeftIcon,
     Receipt as ResceiptIcon,
 } from "@mui/icons-material";
 
@@ -35,8 +30,8 @@ export const navigationItems = [
         description: "Tổng quan & Thống kê",
     },
     {
-        title: "Tìm kiếm sách",
-        path: "/tim-kiem-sach",
+        title: "Thư viện sách",
+        path: "/thu-vien-sach",
         icon: <MenuBookIcon />,
         description: "Khám phá thư viện",
     },

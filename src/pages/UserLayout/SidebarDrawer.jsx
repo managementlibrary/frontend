@@ -19,8 +19,6 @@ const SidebarDrawer = () => {
     const location = useLocation();
     const navigate = useNavigate();
 
-
-
     const handleChangePath = (path) => {
         navigate(path);
     };
