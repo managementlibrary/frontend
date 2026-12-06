@@ -12,9 +12,6 @@ import { Search as SearchIcon, Sort } from "@mui/icons-material";
 import { booksData, genresData } from "./data";
 import BookCard from "./BookCard";
 
-const genres = genresData;
-
-const books = booksData;
 
 const BookPage = () => {
     const [selectedGenreId, setSelectedGenreId] = React.useState(null);
@@ -68,7 +65,7 @@ const BookPage = () => {
 
                         <div className="space-y-6">
                             {/** genre filter */}
-                            <GenreFilter onGenreSelect={handleGenreChange} genres={genres} />
+                            <GenreFilter onGenreSelect={handleGenreChange} genres={genresData} />
 
                             {/** availability filter */}
                             <div className="bg-white rounded-xl shadow-md p-4 border border-gray-100">
@@ -162,9 +159,9 @@ const BookPage = () => {
 
                         {/** books grid */}
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-                            {books.map((book) => (<BookCard key={book.id} book={book} />))}
+                            {booksData.map((book) => (<BookCard key={book.id} book={book} />))}
 
                         </div>
 

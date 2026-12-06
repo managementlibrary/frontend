@@ -4,8 +4,7 @@ import { Button } from "@mui/material";
 const BookCard = ({ book }) => {
     const handleViewDetails = () => {
         console.log(`viewing details for book: ${book.title}`);
-
-    }
+    };
 
     return (
         <div
@@ -36,7 +35,9 @@ duration-300 overflow-hidden cursor-pointer border border-gray-100 hover:-transl
                 {/** ISBN & copies info */}
                 <div className="flex items-center justify-between text-xs text-gray-500 mb-4">
                     <span>ISBN: {book.isbn}</span>
-                    <span>{book.availableCopies}/{book.totalCopies} bản sao</span>
+                    <span>
+                        {book.availableCopies}/{book.totalCopies} bản sao
+                    </span>
                 </div>
 
                 {/** desciption preview */}
@@ -54,12 +55,12 @@ duration-300 overflow-hidden cursor-pointer border border-gray-100 hover:-transl
                         onClick={handleViewDetails}
                         sx={{
                             textTransform: "none",
-                            borderColor: '#4F46E5',
+                            borderColor: "#4F46E5",
                             fontWeight: 600,
-                            '&:hover': {
-                                borderColor: '#4338CA',
-                                bgcolor: '#EEF2FF'
-                            }
+                            "&:hover": {
+                                borderColor: "#4338CA",
+                                bgcolor: "#EEF2FF",
+                            },
                         }}
                     >
                         Xem
