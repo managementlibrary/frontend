@@ -1,5 +1,18 @@
-import { CalendarToday, MenuBook, Numbers, Person } from "@mui/icons-material";
-import { Box, Card, CardContent, Divider, Typography } from "@mui/material";
+import {
+    AssignmentReturn,
+    CalendarToday,
+    MenuBook,
+    Numbers,
+    Person,
+} from "@mui/icons-material";
+import {
+    Box,
+    Button,
+    Card,
+    CardContent,
+    Divider,
+    Typography,
+} from "@mui/material";
 
 const LoanCard = ({ loan }) => {
     return (
@@ -66,12 +79,13 @@ const LoanCard = ({ loan }) => {
                                 mb: 2,
                             }}
                         >
+                            {/** checkout date */}
                             <Box>
                                 <Typography
                                     variant="caption"
                                     sx={{ color: "text.secondary", display: "block", mb: 0.5 }}
                                 >
-                                    Ngày trả
+                                    Ngày mượn
                                 </Typography>
                                 <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                                     <CalendarToday sx={{ fontSize: 14, color: "#667eea" }} />
@@ -80,8 +94,106 @@ const LoanCard = ({ loan }) => {
                                     </Typography>
                                 </Box>
                             </Box>
+
+                            {/** due date */}
+                            <Box>
+                                <Typography
+                                    variant="caption"
+                                    sx={{ color: "text.secondary", display: "block", mb: 0.5 }}
+                                >
+                                    Ngày đến hạn trả
+                                </Typography>
+                                <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+                                    <CalendarToday sx={{ fontSize: 14, color: "#667eea" }} />
+                                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                                        {loan.dueDate}
+                                    </Typography>
+                                </Box>
+                            </Box>
+
+                            {loan.returnDate && (
+                                <Box>
+                                    <Typography
+                                        variant="caption"
+                                        sx={{ color: "text.secondary", display: "block", mb: 0.5 }}
+                                    >
+                                        Ngày trả thực tế
+                                    </Typography>
+                                    <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+                                        <AssignmentReturn sx={{ fontSize: 14, color: "#10B981" }} />
+                                        <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                                            {loan.returnDate}
+                                        </Typography>
+                                    </Box>
+                                </Box>
+                            )}
                         </Box>
                     </Box>
+                </Box>
+
+                {/** note section */}
+                {loan.notes && (
+                    <Box
+                        sx={{
+                            mt: 3,
+                            p: 2,
+                            borderRadius: 2,
+                            bgcolor: "rgba(59, 130, 246, 0.05)",
+                            border: "1px solid rgba(59, 130, 246, 0.2)",
+                        }}
+                    >
+                        <Typography
+                            variant="body2"
+                            sx={{ color: " text.secondary", fontStyle: "italic" }}
+                        >
+                            <strong>Ghi chú: </strong>
+                            {loan.notes}
+                        </Typography>
+                    </Box>
+                )}
+
+                <Divider sx={{ my: 2 }} />
+
+                {/** action buttons */}
+
+                <Box
+                    sx={{
+                        display: "flex",
+                        gap: 1.5,
+                        flexWrap: "wrap",
+                        justifyContent: "flex-end",
+                    }}
+                >
+                    <Button
+                        variant="outlined"
+                        sx={{
+                            borderColor: "#667eea",
+                            color: "#667eea",
+                            textTransform: "none",
+                            fontWeight: 600,
+                            "&:hover": {
+                                borderColor: "#764ba2",
+                                bgcolor: "rgba(102, 126, 234, 0.05)",
+                            },
+                        }}
+                    >
+                        Xem chi tiết sách
+                    </Button>
+                    {loan.status === "CHECKED_OUT" && !loan.returnDate && (
+                        <Button
+                            variant="outlined"
+                            sx={{
+                                textTransform: "none",
+                                fontWeight: 600,
+                                "&:hover": {
+                                    transform: "translateY(-2px)",
+                                },
+                                transition: "all 0.3s",
+                            }}
+                        >
+                            Ngày trả thực tế
+                        </Button>
+                    )}
                 </Box>
             </CardContent>
         </Card>
